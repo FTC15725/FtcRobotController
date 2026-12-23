@@ -3,9 +3,8 @@ package org.firstinspires.ftc.teamcode.tests;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-@TeleOp
+@TeleOp(name = "dc2MotorTest", group = "Tests")
 public class dc2MotorTest extends LinearOpMode {
     private static final String[] MOTOR_NAMES = {
             "frontLeftMotor", "backLeftMotor"

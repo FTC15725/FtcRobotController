@@ -2,39 +2,46 @@ package org.firstinspires.ftc.teamcode.autos;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 
-import org.firstinspires.ftc.teamcode.subsystems.shooterSubsystem;
-
-@Autonomous
+@Autonomous(name = "Meet 1 Auto", group = "Autonomous")
 public class meet1auto extends LinearOpMode {
-    private final shooterSubsystem shooter = new shooterSubsystem();
 
     @Override
     public void runOpMode() throws InterruptedException {
-        DcMotor frontLeftMotor = hardwareMap.dcMotor.get("frontLeftMotor");
-        DcMotor backLeftMotor = hardwareMap.dcMotor.get("backLeftMotor");
-        DcMotor frontRightMotor = hardwareMap.dcMotor.get("frontRightMotor");
-        DcMotor backRightMotor = hardwareMap.dcMotor.get("backRightMotor");
+        // Initialize hardware map variables
+        DcMotor frontLeftMotor = hardwareMap.get(DcMotor.class, "frontLeftMotor");
+        DcMotor backLeftMotor = hardwareMap.get(DcMotor.class, "backLeftMotor");
+        DcMotor frontRightMotor = hardwareMap.get(DcMotor.class, "frontRightMotor");
+        DcMotor backRightMotor = hardwareMap.get(DcMotor.class, "backRightMotor");
+
+        // Initialize subsystem with hardwareMap (uncomment/adjust if your constructor requires parameters)
+        // shooterSubsystem shooter = new shooterSubsystem(hardwareMap);
 
         frontLeftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         backLeftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        telemetry.addData("Status", "Initialized");
+        telemetry.update();
 
         waitForStart();
 
         if (isStopRequested()) return;
 
-        frontLeftMotor.setPower(1);
-        frontRightMotor.setPower(1);
-        backLeftMotor.setPower(1);
-        backRightMotor.setPower(1);
-        wait(2000);
+        // Drive forward at full power
+        frontLeftMotor.setPower(0.4);
+        frontRightMotor.setPower(0.4);
+        backLeftMotor.setPower(0.4);
+        backRightMotor.setPower(0.4);
+
+        // Fixed: Use sleep() instead of wait()
+        sleep(1000);
+
+        // Stop motors
         frontLeftMotor.setPower(0);
         frontRightMotor.setPower(0);
         backLeftMotor.setPower(0);
         backRightMotor.setPower(0);
-
     }
 }
